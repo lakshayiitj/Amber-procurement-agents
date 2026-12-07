@@ -1,4 +1,4 @@
-# Amber Bid Leveling Agent
+﻿# Amber Bid Leveling Agent
 
 A vertical agent for Amber (Kaya AI Grand Challenge, Track 03). It reads vendor bids, puts them on a common scope, flags risks, and recommends an award. Every finding carries a source, and anything uncertain is sent to a human.
 
@@ -37,7 +37,7 @@ Real public bid tabulation PDFs:
 ```
 python run_pdf_bids.py
 ```
-As an MCP server (so Amber or any agent can call the `level_bids` tool):
+As an MCP server (tools: `level_bids` for text bids, `level_bid_pdfs` for bid tabulation PDFs):
 ```
 python agents/bid_leveling/server.py
 ```
@@ -66,3 +66,4 @@ python agents/bid_leveling/server.py
 ## Team
 - Lakshay Kumar, IIT Jodhpur
 - vijeta ,IIT Jodhpur
+

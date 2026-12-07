@@ -166,17 +166,22 @@
     {
       "document": "BID3_7Dec.pdf",
       "location": "page 1",
-      "quote": null
+      "quote": "BASE BID + ALTERNATE BID A TOTAL $925,000.00 $554,055.00 $577,987.10 $611,743.75 $665,568.75 $670,080.25 $775,439.00"
+    },
+    {
+      "document": "BID4_7Dec.pdf",
+      "location": "page 1",
+      "quote": "Engineer's Official Total $619,950.80 ... Bidder's Unofficial Total $619,950.80"
     },
     {
       "document": "BID4_7Dec.pdf",
       "location": "page 2",
-      "quote": "$698,069.45"
+      "quote": "Engineer's Official Total $698,069.45 ... Bidder's Unofficial Total $698,168.45"
     }
   ],
   "confidence": 0.85,
   "needs_human_review": true,
-  "notes": "Extracted all official and unofficial totals accurately from the bid tabulation files.",
+  "notes": "On BID4 page 2, 7L Construction LLC shows a discrepancy between the official total ($698,069.45) and unofficial total ($698,168.45).",
   "model_used": "gemini-3.5-flash-lite",
-  "run_time_seconds": 4.5
+  "run_time_seconds": 4.7
 }

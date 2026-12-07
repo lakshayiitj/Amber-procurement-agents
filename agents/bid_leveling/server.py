@@ -38,5 +38,13 @@ def level_bids(bids: dict[str, str]) -> dict:
         data["needs_human_review"] = True
     return AgentResult(**data).model_dump()
 
+from agents.bid_leveling.pdf_tool import level_pdf_bids
+
+@mcp.tool()
+def level_bid_pdfs(paths: list[str]) -> dict:
+    """paths: list of file paths to bid tabulation PDFs. Returns bidders, checks, flags, sources and confidence."""
+    return level_pdf_bids(paths)
+
 if __name__ == "__main__":
     mcp.run()
+
