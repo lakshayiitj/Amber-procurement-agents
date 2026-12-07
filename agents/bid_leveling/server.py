@@ -34,6 +34,17 @@ def level_bids(bids: dict[str, str]) -> dict:
     data = json.loads(resp.text)
     data["agent"] = "bid_leveling"
     data["model_used"] = MODEL
+    import re
+    hits = []
+    for _name, _body in bids.items():
+        for _m in re.finditer(r"[^.\n]*(not included|excluded|exclusion|excludes|quoted separately)[^.\n]*\.?", _body, re.I):
+            hits.append({"document": _name, "location": "Body", "quote": _m.group(0).strip()})
+    if isinstance(data.get("result"), dict):
+        data["result"]["exclusions_detected_by_code"] = hits
+    data["confidence"] = min(float(data.get("confidence", 0.5)), 0.85)
+    if hits:
+        data["needs_human_review"] = True
+        data["notes"] = (data.get("notes") or "") + " Code found exclusions in the bids; a person must confirm the missing costs."
     if data.get("confidence", 0) < 0.6:
         data["needs_human_review"] = True
     return AgentResult(**data).model_dump()
@@ -47,4 +58,5 @@ def level_bid_pdfs(paths: list[str]) -> dict:
 
 if __name__ == "__main__":
     mcp.run()
+
 

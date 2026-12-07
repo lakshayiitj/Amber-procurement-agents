@@ -1,10 +1,9 @@
 ﻿{
   "agent": "bid_leveling",
   "result": {
-    "scope": "480 V switchgear package, 2 units",
     "vendors": [
       {
-        "name": "Vendor A",
+        "vendor_name": "Vendor A",
         "price_usd": 410000,
         "delivery_weeks": 20,
         "included_items": [
@@ -18,7 +17,7 @@
         "conditions": []
       },
       {
-        "name": "Vendor B",
+        "vendor_name": "Vendor B",
         "price_usd": 365000,
         "delivery_weeks": 18,
         "included_items": [
@@ -27,13 +26,15 @@
           "1-year warranty"
         ],
         "hidden_exclusions": [
-          "freight (quoted separately)",
-          "on-site commissioning (quoted separately)"
+          "freight",
+          "on-site commissioning"
         ],
-        "conditions": []
+        "conditions": [
+          "Freight and on-site commissioning are quoted separately"
+        ]
       },
       {
-        "name": "Vendor C",
+        "vendor_name": "Vendor C",
         "price_usd": 395000,
         "delivery_weeks": 30,
         "included_items": [
@@ -48,33 +49,41 @@
       }
     ],
     "recommendation": {
-      "award_to": "Vendor A",
+      "awarded_vendor": "Vendor A",
       "reasons": [
-        "Vendor A includes freight, on-site commissioning, and a 2-year warranty for 410,000 USD with a 20-week delivery.",
-        "Vendor B has a lower base price (365,000 USD) and faster delivery (18 weeks), but excludes freight and on-site commissioning, which will add unknown costs.",
-        "Vendor C is lower in price than Vendor A (395,000 USD) and includes a 3-year warranty, but has an unacceptably long delivery time of 30 weeks."
+        "Vendor A provides a complete scope including freight, on-site commissioning, and a 2-year warranty for 410,000 USD with a 20-week delivery.",
+        "Vendor B has a lower base price but explicitly excludes freight and commissioning, which will add to the final cost.",
+        "Vendor C is cheaper than Vendor A at 395,000 USD with a 3-year warranty, but has an unacceptable 30-week delivery time."
       ]
-    }
+    },
+    "exclusions_detected_by_code": [
+      {
+        "document": "vendor_b.txt",
+        "location": "Body",
+        "quote": "Notes: Freight and on-site commissioning are not included and are quoted separately."
+      }
+    ]
   },
   "sources": [
     {
-      "document": "Vendor_A_bid.txt",
-      "location": "Vendor A bid text",
-      "quote": "Vendor A (fictional). 480 V switchgear package, 2 units. Price: 410,000 USD. Delivery: 20 weeks. Includes: factory testing, freight to site, on-site commissioning, 2-year warranty."
+      "document": "vendor_a.txt",
+      "location": "vendor_a.txt",
+      "quote": "Vendor A (fictional). 480 V switchgear package, 2 units.\nPrice: 410,000 USD. Delivery: 20 weeks. Includes: factory testing, freight to site,\non-site commissioning, 2-year warranty."
     },
     {
-      "document": "Vendor_B_bid.txt",
-      "location": "Vendor B bid text",
-      "quote": "Vendor B (fictional). 480 V switchgear package, 2 units. Price: 365,000 USD. Delivery: 18 weeks. Includes: factory testing, 1-year warranty. Notes: Freight and on-site commissioning are not included and are quoted separately."
+      "document": "vendor_b.txt",
+      "location": "vendor_b.txt",
+      "quote": "Vendor B (fictional). 480 V switchgear package, 2 units.\nPrice: 365,000 USD. Delivery: 18 weeks. Includes: factory testing, 1-year warranty.\nNotes: Freight and on-site commissioning are not included and are quoted separately."
     },
     {
-      "document": "Vendor_C_bid.txt",
-      "location": "Vendor C bid text",
-      "quote": "Vendor C (fictional). 480 V switchgear package, 2 units. Price: 395,000 USD. Delivery: 30 weeks. Includes: factory testing, freight to site, on-site commissioning, 3-year warranty."
+      "document": "vendor_c.txt",
+      "location": "vendor_c.txt",
+      "quote": "Vendor C (fictional). 480 V switchgear package, 2 units.\nPrice: 395,000 USD. Delivery: 30 weeks. Includes: factory testing, freight to site,\non-site commissioning, 3-year warranty."
     }
   ],
-  "confidence": 0.95,
+  "confidence": 0.85,
   "needs_human_review": true,
-  "notes": "Vendor B excludes freight and on-site commissioning without providing their separate costs, requiring human review to get complete pricing for a true apples-to-apples comparison.",
-  "model_used": "gemini-3.5-flash-lite"
+  "notes": "Vendor B excludes freight and on-site commissioning, making its total cost incomplete without separate quotes. Vendor C has the longest delivery time (30 weeks). Code found exclusions in the bids; a person must confirm the missing costs.",
+  "model_used": "gemini-3.5-flash-lite",
+  "run_time_seconds": 4.8
 }
