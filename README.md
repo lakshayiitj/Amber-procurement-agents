@@ -11,6 +11,48 @@ A vertical agent for Amber (Kaya AI Grand Challenge, Track 03). It reads vendor 
 - Recommends the lowest total and tells the user what to check before award.
 - Returns structured JSON with `sources`, `confidence` and `needs_human_review`.
 
+## Architecture & Pipeline Flow
+
+`Amber-procurement-agents` is designed as a modular, MCP-compatible multi-agent system. A lightweight **Conductor** inspects incoming tender packages and routes them to specialized vertical agents—starting with **Bid Leveling** today, with **Spec Compliance** and **Schedule Risk** next on the roadmap.
+
+```text
+Incoming Bids (.pdf / .txt)
+       │
+       ▼
+[ conductor.py ] ──► Auto-detects format & dispatches to specialist agent
+       │
+       ├──► Text Proposals (.txt) ──► [ level_bids ] ────┐
+       │                                                 ├──► [ Deterministic Python Audits ]
+       └──► Bid Tabulations (.pdf) ─► [ level_bid_pdfs ] ┘     • Official vs. Unofficial math check
+                                                               • Engineer's estimate variance (%)
+                                                               • Hidden exclusion detection
+                                                                      │
+                                                                      ▼
+                                                         [ shared/schema.py Output ]
+                                                         JSON + Citations + Confidence Cap (≤0.85)
+
+
+## Repository Structure
+
+Amber-procurement-agents/
+├── conductor.py                 # Entry-point router: inspects input folder & dispatches to specialist agents
+├── agents/
+│   └── bid_leveling/
+│       ├── server.py            # MCP server exposing level_bids & level_bid_pdfs tools
+│       └── pdf_tool.py          # PDF ingestion, extraction & deterministic bid-tab checks
+├── shared/
+│   └── schema.py                # Unified output contract (result, sources, confidence, human-review flag)
+├── data/
+│   ├── bids/                    # Sample text proposals with planted scope exclusions (freight/commissioning)
+│   └── real_bids/               # Public municipal bid tabulations (City of Ames, Lorain County)
+├── docs/
+│   ├── sample_output.json       # Verified output on text bids
+│   └── real_bids_output.json    # Verified output catching 7L Construction's $99 mismatch & Ames variances
+├── run_bid_leveling.py          # Standalone runner for text bid packages
+├── run_pdf_bids.py              # Standalone runner for PDF bid tabulations
+├── test_bid_leveling.py         # Automated validation & regression tests
+└── requirements.txt             # Python dependencies 
+
 ## How we keep it trustworthy
 - The LLM only reads and extracts. Python code does the checks (arithmetic, lowest bid, percent vs estimate).
 - Prompts forbid inventing vendors, prices or numbers. Missing data is reported as missing.
