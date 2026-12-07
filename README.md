@@ -55,8 +55,8 @@ python agents/bid_leveling/server.py
 
 ## Data
 - `data/bids/*.txt`: fictional switchgear bids written by the team (Vendor B hides freight and commissioning costs).
-- `data/real_bids/BID3_7Dec.pdf`: City of Ames, 2024/25 Airport Entryway Improvements bid tabulation (public record). Source: <paste link>
-- `data/real_bids/BID4_7Dec.pdf`: Lorain County, Chestnut Ridge Rd Resurfacing bid tabulation (public record). Source: <paste link>
+- `data/real_bids/BID3_7Dec.pdf`: City of Ames, 2024/25 Airport Entryway Improvements bid tabulation (public record). 
+- `data/real_bids/BID4_7Dec.pdf`: Lorain County, Chestnut Ridge Rd Resurfacing bid tabulation (public record). 
 - No confidential client data is used.
 
 ## Sample results
@@ -65,5 +65,5 @@ python agents/bid_leveling/server.py
 
 ## Team
 - Lakshay Kumar, IIT Jodhpur
-- vijeta ,IIT Jodhpur
+- Vijeta R, IIT Jodhpur
 
