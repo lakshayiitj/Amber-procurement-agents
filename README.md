@@ -32,13 +32,23 @@ Incoming Bids (.pdf / .txt)
                                                          JSON + Citations + Confidence Cap (≤0.85)
 
 
+```
+
+### Design Principles
+- **Separation of Extraction & Math:** LLMs handle messy document parsing and clause extraction; deterministic Python handles all arithmetic, variance percentages, and L1 ranking so numbers are never hallucinated.
+- **Auditability by Default:** Every flag and extracted figure maps back to a document, page/section, and verbatim quote, capping confidence at `0.85` and triggering `needs_human_review: true` whenever anomalies appear.
+- **MCP-Ready Tooling:** Specialist agents expose clean Model Context Protocol (MCP) tools (`level_bids`, `level_pdf_bids`) so any upstream orchestrator or IDE agent can invoke them directly.
+
+---
+
 ## Repository Structure
 
+```text
 Amber-procurement-agents/
 ├── conductor.py                 # Entry-point router: inspects input folder & dispatches to specialist agents
 ├── agents/
 │   └── bid_leveling/
-│       ├── server.py            # MCP server exposing level_bids & level_bid_pdfs tools
+│       ├── server.py            # MCP server exposing level_bids & level_pdf_bids tools
 │       └── pdf_tool.py          # PDF ingestion, extraction & deterministic bid-tab checks
 ├── shared/
 │   └── schema.py                # Unified output contract (result, sources, confidence, human-review flag)
@@ -51,22 +61,27 @@ Amber-procurement-agents/
 ├── run_bid_leveling.py          # Standalone runner for text bid packages
 ├── run_pdf_bids.py              # Standalone runner for PDF bid tabulations
 ├── test_bid_leveling.py         # Automated validation & regression tests
-└── requirements.txt             # Python dependencies 
+└── requirements.txt             # Python dependencies
+```
 
-## How we keep it trustworthy
-- The LLM only reads and extracts. Python code does the checks (arithmetic, lowest bid, percent vs estimate).
-- Prompts forbid inventing vendors, prices or numbers. Missing data is reported as missing.
-- Confidence is capped at 0.85, and any flag sets `needs_human_review` to true.
-- Every answer cites document, page or location.
+---
 
 ## Setup
-```
+
+```bash
 git clone https://github.com/lakshayiitj/Amber-procurement-agents.git
 cd Amber-procurement-agents
 pip install -r requirements.txt
 ```
-Get a free Gemini API key from https://aistudio.google.com/apikey and set it (PowerShell):
+Get a free Gemini API key from [https://aistudio.google.com/apikey](https://aistudio.google.com/apikey) and set it:
+
+**Linux / macOS:**
+```bash
+export GEMINI_API_KEY="your-key"
 ```
+
+**Windows (PowerShell):**
+```powershell
 $env:GEMINI_API_KEY="your-key"
 ```
 
@@ -107,5 +122,5 @@ python agents/bid_leveling/server.py
 
 ## Team
 - Lakshay Kumar, IIT Jodhpur
-- Vijeta R, IIT Jodhpur
+- Vijeta Rita, IIT Jodhpur
 
