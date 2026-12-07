@@ -1,0 +1,3 @@
+﻿Vendor B (fictional). 480 V switchgear package, 2 units.
+Price: 365,000 USD. Delivery: 18 weeks. Includes: factory testing, 1-year warranty.
+Notes: Freight and on-site commissioning are not included and are quoted separately.
