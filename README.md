@@ -65,4 +65,4 @@ python agents/bid_leveling/server.py
 
 ## Team
 - Lakshay Kumar, IIT Jodhpur
-- vijeta ,IIT JOdhpur
+- vijeta ,IIT Jodhpur
