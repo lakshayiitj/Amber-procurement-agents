@@ -1,0 +1,182 @@
+﻿{
+  "agent": "bid_leveling",
+  "result": {
+    "BID3_7Dec.pdf": {
+      "engineer_estimate": 925000.0,
+      "bidders": [
+        {
+          "name": "TK Concrete, Inc.",
+          "official_total": 554055.0,
+          "unofficial_total": null,
+          "page": 1,
+          "checked_total": 554055.0,
+          "percent_vs_estimate": -40.1
+        },
+        {
+          "name": "Con-Struct, Inc.",
+          "official_total": 577987.1,
+          "unofficial_total": null,
+          "page": 1,
+          "checked_total": 577987.1,
+          "percent_vs_estimate": -37.5
+        },
+        {
+          "name": "Absolute Group",
+          "official_total": 611743.75,
+          "unofficial_total": null,
+          "page": 1,
+          "checked_total": 611743.75,
+          "percent_vs_estimate": -33.9
+        },
+        {
+          "name": "All Star Concrete LLC",
+          "official_total": 665568.75,
+          "unofficial_total": null,
+          "page": 1,
+          "checked_total": 665568.75,
+          "percent_vs_estimate": -28.0
+        },
+        {
+          "name": "Manatts Inc",
+          "official_total": 670080.25,
+          "unofficial_total": null,
+          "page": 1,
+          "checked_total": 670080.25,
+          "percent_vs_estimate": -27.6
+        },
+        {
+          "name": "Jensen Builders, LTD",
+          "official_total": 775439.0,
+          "unofficial_total": null,
+          "page": 1,
+          "checked_total": 775439.0,
+          "percent_vs_estimate": -16.2
+        }
+      ],
+      "recommended_bidder": "TK Concrete, Inc.",
+      "recommendation_reason": "Lowest total (verified by code). Check the flags before award.",
+      "flags": [
+        "TK Concrete, Inc.: total 554,055.00 is -40.1% vs engineer's estimate 925,000.00",
+        "Con-Struct, Inc.: total 577,987.10 is -37.5% vs engineer's estimate 925,000.00",
+        "Absolute Group: total 611,743.75 is -33.9% vs engineer's estimate 925,000.00",
+        "All Star Concrete LLC: total 665,568.75 is -28.0% vs engineer's estimate 925,000.00",
+        "Manatts Inc: total 670,080.25 is -27.6% vs engineer's estimate 925,000.00"
+      ]
+    },
+    "BID4_7Dec.pdf": {
+      "engineer_estimate": 667902.0,
+      "bidders": [
+        {
+          "name": "Specialized Construction Inc",
+          "official_total": 619950.8,
+          "unofficial_total": 619950.8,
+          "page": 1,
+          "checked_total": 619950.8,
+          "percent_vs_estimate": -7.2
+        },
+        {
+          "name": "Erie Blacktop Inc",
+          "official_total": 625042.93,
+          "unofficial_total": 625042.93,
+          "page": 1,
+          "checked_total": 625042.93,
+          "percent_vs_estimate": -6.4
+        },
+        {
+          "name": "Kokosing Construction Co",
+          "official_total": 627639.28,
+          "unofficial_total": 627639.28,
+          "page": 1,
+          "checked_total": 627639.28,
+          "percent_vs_estimate": -6.0
+        },
+        {
+          "name": "Ronyak Paving Inc",
+          "official_total": 639175.0,
+          "unofficial_total": 639175.0,
+          "page": 1,
+          "checked_total": 639175.0,
+          "percent_vs_estimate": -4.3
+        },
+        {
+          "name": "Crossroads Asphalt Recycling Inc",
+          "official_total": 639232.12,
+          "unofficial_total": 639232.12,
+          "page": 1,
+          "checked_total": 639232.12,
+          "percent_vs_estimate": -4.3
+        },
+        {
+          "name": "Karvo Companies Inc",
+          "official_total": 675859.17,
+          "unofficial_total": 675859.17,
+          "page": 2,
+          "checked_total": 675859.17,
+          "percent_vs_estimate": 1.2
+        },
+        {
+          "name": "Gerken Paving Inc",
+          "official_total": 690297.8,
+          "unofficial_total": 690297.8,
+          "page": 2,
+          "checked_total": 690297.8,
+          "percent_vs_estimate": 3.4
+        },
+        {
+          "name": "7L Construction LLC",
+          "official_total": 698069.45,
+          "unofficial_total": 698168.45,
+          "page": 2,
+          "checked_total": 698069.45,
+          "percent_vs_estimate": 4.5
+        },
+        {
+          "name": "Barbicas Construction Co Inc",
+          "official_total": 713317.1,
+          "unofficial_total": 713317.1,
+          "page": 2,
+          "checked_total": 713317.1,
+          "percent_vs_estimate": 6.8
+        },
+        {
+          "name": "Geauga Highway Paving & Construction",
+          "official_total": 721841.9,
+          "unofficial_total": 721841.9,
+          "page": 2,
+          "checked_total": 721841.9,
+          "percent_vs_estimate": 8.1
+        },
+        {
+          "name": "Phillips Paving LLC",
+          "official_total": 742566.5,
+          "unofficial_total": 742566.5,
+          "page": 3,
+          "checked_total": 742566.5,
+          "percent_vs_estimate": 11.2
+        }
+      ],
+      "recommended_bidder": "Specialized Construction Inc",
+      "recommendation_reason": "Lowest total (verified by code). Check the flags before award.",
+      "flags": [
+        "7L Construction LLC: official total 698,069.45 differs from unofficial total 698,168.45 (gap 99.00), page 2"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "document": "BID3_7Dec.pdf",
+      "location": "page 1",
+      "quote": null
+    },
+    {
+      "document": "BID4_7Dec.pdf",
+      "location": "page 2",
+      "quote": "$698,069.45"
+    }
+  ],
+  "confidence": 0.85,
+  "needs_human_review": true,
+  "notes": "Extracted all official and unofficial totals accurately from the bid tabulation files.",
+  "model_used": "gemini-3.5-flash-lite",
+  "run_time_seconds": 4.5
+}
