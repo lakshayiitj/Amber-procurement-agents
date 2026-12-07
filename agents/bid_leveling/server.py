@@ -1,0 +1,42 @@
+﻿import os, json, sys
+sys.path.append(os.path.join(os.path.dirname(__file__), "..", ".."))
+from mcp.server.fastmcp import FastMCP
+from google import genai
+from shared.schema import AgentResult
+
+mcp = FastMCP("bid-leveling")
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+MODEL = "gemini-3.5-flash-lite"
+
+PROMPT = """You are a procurement bid-leveling agent.
+Compare the vendor bids below on a common scope.
+Rules:
+- Use ONLY the text given. Never invent vendors, prices, products or model numbers.
+- List each vendor's included items, hidden exclusions and conditions.
+- Recommend an award with reasons.
+- Cite the source (document name and location) for every finding.
+- If information is missing or unclear, set needs_human_review to true.
+Return ONLY JSON with keys: result, sources (list of {document, location, quote}),
+confidence (0 to 1), needs_human_review (bool), notes.
+
+BIDS:
+"""
+
+@mcp.tool()
+def level_bids(bids: dict[str, str]) -> dict:
+    """bids: mapping of vendor/document name to the bid text."""
+    text = "\n\n".join(f"### {name}\n{body}" for name, body in bids.items())
+    resp = client.models.generate_content(
+        model=MODEL,
+        contents=PROMPT + text,
+        config={"response_mime_type": "application/json"},
+    )
+    data = json.loads(resp.text)
+    data["agent"] = "bid_leveling"
+    data["model_used"] = MODEL
+    if data.get("confidence", 0) < 0.6:
+        data["needs_human_review"] = True
+    return AgentResult(**data).model_dump()
+
+if __name__ == "__main__":
+    mcp.run()
